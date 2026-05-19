@@ -1,0 +1,55 @@
+languages:
+  python:
+    extensions: [".py"]
+    tools: [pylint, ruff, bandit, radon, mypy, semgrep, osv-scanner]
+    image: emg-python:latest
+  javascript:
+    extensions: [".js", ".jsx", ".mjs", ".cjs"]
+    tools: [eslint, jscpd]
+    image: emg-javascript:latest
+  java:
+    extensions: [".java"]
+    tools: [pmd, checkstyle]
+    image: emg-java:latest
+  cpp:
+    extensions: [".c", ".cc", ".cpp", ".cxx", ".h", ".hpp"]
+    tools: [cppcheck]
+    image: emg-cpp:latest
+
+tools:
+  pylint:
+    language: python
+    command: "pylint --output-format=json --recursive=y . || true"
+  ruff:
+    language: python
+    command: "ruff check --no-cache --output-format=json --select=ALL --exit-zero . 2>/dev/null"
+  bandit:
+    language: python
+    command: "bandit -r . -f json 2>/dev/null || true"
+  eslint:
+    language: javascript
+    command: "eslint --no-eslintrc -c /eslintrc.json -f json --ext .js,.jsx,.mjs,.cjs . || true"
+  pmd:
+    language: java
+    command: "pmd check -d . -R category/java/bestpractices.xml,category/java/codestyle.xml,category/java/design.xml,category/java/errorprone.xml,category/java/performance.xml,category/java/security.xml -f json --no-fail-on-violation 2>/dev/null || true"
+  checkstyle:
+    language: java
+    command: "java -jar /opt/checkstyle.jar -c /google_checks.xml -f xml . 2>/dev/null || true"
+  cppcheck:
+    language: cpp
+    command: "cppcheck --enable=all --xml --xml-version=2 --quiet . 2>&1"
+  radon:
+    language: python
+    command: "/run_radon.sh"
+  mypy:
+    language: python
+    command: "mypy --no-error-summary --no-color-output --show-error-codes --ignore-missing-imports . 2>&1 || true"
+  semgrep:
+    language: python
+    command: "semgrep --config=p/default --json --quiet . 2>/dev/null || true"
+  osv-scanner:
+    language: python
+    command: "osv-scanner --format=json -r . 2>/dev/null || true"
+  jscpd:
+    language: javascript
+    command: "sh -c 'mkdir -p /tmp/jscpd && jscpd . --output /tmp/jscpd --reporters json --silent >/dev/null 2>&1; cat /tmp/jscpd/jscpd-report.json 2>/dev/null || echo {}'"
