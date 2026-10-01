@@ -97,3 +97,34 @@ print(f"{'Comment ratio':<28}  {com_ratio.get('good',0):>5.3f}  {com_ratio.get('
 print("\n=== Raw counts (for sanity) ===")
 print(f"Codebases:     {data._author.nunique()} pairs across {data._lang.nunique()} languages = {data.groupby(['_lang','_author','_half']).ngroups} codebases")
 print(f"Languages:     {sorted(data._lang.unique())}")
+
+
+""""
+=== Table 1: What We Built ===
+Language  | Tools | Can detect | Fired | Angles
+------------------------------------------------------------------------------------------
+c              1  ~?           10  Style
+java           2  ~460         23  Complexity, Style
+js             2  ~?            5  Duplication, Style
+python         4  ~2200       104  Complexity, Documentation, Maintainability, Performance, Security, Size, Style, Types
+TOTAL          9  ~3095       142  Complexity, Documentation, Duplication, Maintainability, Performance, Security, Size, Style, Types
+
+=== Table 2: Negative-signal density (avg across codebases) ===
+Language    | Good (per KLOC) | Bad (per KLOC) | Gap
+------------------------------------------------------------
+c                     14.5             59.9     4.1x
+java                1130.4           1430.2     1.3x
+js                     0.0             25.8     infx
+python               515.3           1119.7     2.2x
+
+=== Table 3: Neutral metrics (Python, radon) ===
+Metric                       | Good   | Bad    | Expected
+-----------------------------------------------------------------
+Cyclomatic complexity (avg)    2.95   4.61   higher on bad
+Maintainability index          60.0   48.5   lower on bad
+Comment ratio                 0.053  0.037   lower on bad
+
+=== Raw counts (for sanity) ===
+Codebases:     13 pairs across 4 languages = 26 codebases
+Languages:     ['c', 'java', 'js', 'python']
+"""
